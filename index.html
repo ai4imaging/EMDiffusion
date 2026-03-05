@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMDiffusion: Training Clean Diffusion Models from Corrupted Observations</title>
+  <meta name="description" content="Project page for EMDiffusion (NeurIPS 2024)." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="title">An Expectation-Maximization Algorithm for Training Clean Diffusion Models from Corrupted Observations</h1>
+      <h2 class="conference">NeurIPS 2024</h2>
+      
+      <div class="authors">
+        <span class="author"><a href="https://weiminbai.github.io/" target="_blank">Weimin Bai</a><sup>1,2,3</sup></span>,
+        <span class="author"><a href="https://a-little-hoof.github.io/" target="_blank">Yifei Wang</a><sup>4</sup></span>,
+        <span class="author"><a href="https://wenzhengchen.github.io/" target="_blank">Wenzheng Chen</a><sup>5,6</sup></span>,
+        <span class="author"><a href="https://users.cms.caltech.edu/~hesun/" target="_blank">He Sun</a><sup>1,2,3</sup></span>
+      </div>
+      
+      <div class="affiliations">
+        <span class="affiliation"><sup>1</sup>AAIS, Peking University</span>
+        <span class="affiliation"><sup>2</sup>College of Future Technology, Peking University</span>
+        <span class="affiliation"><sup>3</sup>Beijing National Research Center for Information Science and Technology</span>
+        <span class="affiliation"><sup>4</sup>Wangxuan Institute of Computer Technology, Peking University</span>
+        <span class="affiliation"><sup>5</sup>Academy for Advanced Interdisciplinary Studies, Peking University</span>
+        <span class="affiliation"><sup>6</sup>State Key Lab of Multimedia Information Processing, Peking University</span>
+      </div>
+
+      <div class="links">
+        <a href="./An%20Expectation-Maximization%20Algorithm%20for%20Training%20%20Clean%20Diffusion%20Models%20from%20Corrupted%20Observations.pdf" class="btn" target="_blank"><i class="fas fa-file-pdf"></i> Paper</a>
+        <a href="https://github.com/weiminbai/EMDiffusion" class="btn" target="_blank"><i class="fab fa-github"></i> Code</a>
+        <a href="#citation" class="btn"><i class="fas fa-quote-right"></i> Citation</a>
+      </div>
+    </header>
+
+    <section class="teaser">
+      <h2>Overview</h2>
+      <p>
+        EMDiffusion is designed for settings where clean training data are scarce but corrupted observations are abundant. It alternates posterior reconstruction and model updating, which gradually improves both the clean prior and inverse-task quality.
+      </p>
+      <p class="section-links">
+        Links:
+        <a href="./An%20Expectation-Maximization%20Algorithm%20for%20Training%20%20Clean%20Diffusion%20Models%20from%20Corrupted%20Observations.pdf" target="_blank">Paper PDF</a> |
+        <a href="https://arxiv.org/abs/2407.01014" target="_blank">arXiv</a> |
+        <a href="https://github.com/weiminbai/EMDiffusion" target="_blank">Code</a>
+      </p>
+      <div class="figure-wrapper">
+        <img src="assets/fig1.png" alt="EMDiffusion overview diagram" />
+      </div>
+      <p class="caption">
+        <strong>Fig. 1.</strong> EM loop: sample clean posteriors in E-step, then update the score prior in M-step.
+      </p>
+    </section>
+
+    <section class="abstract">
+      <h2>Abstract</h2>
+      <p>
+        Diffusion models are powerful priors for imaging inverse problems, but training clean diffusion models typically requires large clean datasets that are often unavailable in real-world settings. EMDiffusion introduces an expectation-maximization framework to train diffusion priors directly from corrupted observations. In each E-step, the method reconstructs posterior clean samples from corrupted data; in each M-step, it updates the diffusion model on those samples. This alternating process progressively improves both reconstruction quality and the learned diffusion prior, and enables strong performance on inpainting, denoising, and deblurring.
+      </p>
+      <p class="section-links">
+        More:
+        <a href="#method">Method details</a> |
+        <a href="#results">Main results</a> |
+        <a href="#citation">BibTeX</a>
+      </p>
+    </section>
+
+    <section class="method" id="method">
+      <h2>Method Summary</h2>
+      <p>
+        The algorithm uses adaptive posterior sampling to recover latent clean images from corrupted inputs, then fits the score model to these reconstructions. This coupling allows robust training even from highly degraded observations.
+      </p>
+      <p class="section-links">
+        References:
+        <a href="./An%20Expectation-Maximization%20Algorithm%20for%20Training%20%20Clean%20Diffusion%20Models%20from%20Corrupted%20Observations.pdf" target="_blank">NeurIPS paper</a> |
+        <a href="https://github.com/weiminbai/EMDiffusion" target="_blank">Implementation</a>
+      </p>
+      <div class="figure-wrapper">
+        <img src="assets/fig2.png" alt="Adaptive posterior sampling with different lambda values" />
+      </div>
+      <p class="caption">
+        <strong>Fig. 2.</strong> Adaptive posterior sampling: balanced scaling improves posterior quality over naive settings.
+      </p>
+      <div class="figure-wrapper">
+        <img src="assets/algo1.png" alt="Algorithm 1 of EMDiffusion" />
+      </div>
+      <p class="caption">
+        <strong>Algorithm 1.</strong> Full EMDiffusion training pipeline with alternating E-step/M-step updates.
+      </p>
+    </section>
+
+    <section class="pipeline">
+      <h2>Qualitative Results</h2>
+      <p>
+        Qualitative comparisons show consistent gains across inpainting, denoising, and deblurring. Reconstructions become cleaner over EM iterations and approach methods trained with clean priors.
+      </p>
+      <p class="section-links">
+        References:
+        <a href="./An%20Expectation-Maximization%20Algorithm%20for%20Training%20%20Clean%20Diffusion%20Models%20from%20Corrupted%20Observations.pdf" target="_blank">Figure 3 & Figure 4 in paper</a> |
+        <a href="https://github.com/weiminbai/EMDiffusion" target="_blank">Reproduce with code</a>
+      </p>
+      <div class="figure-wrapper">
+        <img src="assets/fig3.png" alt="CIFAR-10 inpainting results over EM iterations" />
+      </div>
+      <p class="caption">
+        <strong>Fig. 3.</strong> CIFAR-10 inpainting: output quality improves step-by-step along EM iterations.
+      </p>
+      <div class="figure-wrapper">
+        <img src="assets/fig4.png" alt="Denoising and deblurring qualitative comparisons" />
+      </div>
+      <p class="caption">
+        <strong>Fig. 4.</strong> Denoising and deblurring: EMDiffusion recovers sharper structures and more faithful details.
+      </p>
+      <div class="highlights">
+        <ul>
+          <li><strong>No large clean dataset required:</strong> learn useful clean priors directly from corrupted data.</li>
+          <li><strong>General framework:</strong> supports random inpainting, Gaussian denoising, and Gaussian deblurring.</li>
+          <li><strong>Iterative improvement:</strong> both reconstruction quality and prior generation quality improve across EM iterations.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="results" id="results">
+      <h2>Quantitative Results</h2>
+      <p>
+        EMDiffusion outperforms corrupted-data baselines and narrows the gap to methods that rely on external clean priors. The gains are consistent across metrics and tasks.
+      </p>
+      <p class="section-links">
+        See also:
+        <a href="./An%20Expectation-Maximization%20Algorithm%20for%20Training%20%20Clean%20Diffusion%20Models%20from%20Corrupted%20Observations.pdf" target="_blank">Table 1 in paper</a> |
+        <a href="https://github.com/weiminbai/EMDiffusion" target="_blank">Evaluation scripts</a>
+      </p>
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <h3>24.70 / 0.009 / 21.08</h3>
+          <p>CIFAR-10 Inpainting<br />(PSNR / LPIPS / FID)</p>
+        </div>
+        <div class="metric-box">
+          <h3>23.16 / 0.022 / 86.47</h3>
+          <p>CIFAR-10 Denoising<br />(PSNR / LPIPS / FID)</p>
+        </div>
+        <div class="metric-box">
+          <h3>23.74 / 0.103 / 91.89</h3>
+          <p>CelebA Deblurring<br />(PSNR / LPIPS / FID)</p>
+        </div>
+      </div>
+      <div class="figure-wrapper results-figure">
+        <img src="assets/table1.png" alt="Main quantitative table across inpainting denoising and deblurring" />
+      </div>
+      <p class="caption">
+        <strong>Table 1.</strong> Best quantitative trade-off on all three tasks under corrupted-data training.
+      </p>
+    </section>
+
+    <section class="results">
+      <h2>Ablation Studies</h2>
+      <p>
+        Ablations analyze initialization quality, EM iteration effects, and scaling-factor selection. These results explain why iterative updates and adaptive balancing are critical to performance.
+      </p>
+      <p class="section-links">
+        References:
+        <a href="./An%20Expectation-Maximization%20Algorithm%20for%20Training%20%20Clean%20Diffusion%20Models%20from%20Corrupted%20Observations.pdf" target="_blank">Figure 5 in paper</a>
+      </p>
+      <div class="figure-wrapper">
+        <img src="assets/fig5.png" alt="Ablation studies on EM iterations and scaling factor lambda" />
+      </div>
+      <p class="caption">
+        <strong>Fig. 5.</strong> EM iterations improve priors, and adaptive λ selection stabilizes reconstruction quality.
+      </p>
+    </section>
+
+    <section class="citation" id="citation">
+      <h2>Citation</h2>
+      <pre><code>@inproceedings{bai2024emdiffusion,
+  title     = {An Expectation-Maximization Algorithm for Training Clean Diffusion Models from Corrupted Observations},
+  author    = {Bai, Weimin and Wang, Yifei and Chen, Wenzheng and Sun, He},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2024}
+}</code></pre>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 EMDiffusion Authors.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
